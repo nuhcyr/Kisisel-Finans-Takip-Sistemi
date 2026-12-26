@@ -113,8 +113,3 @@ KisiselFinansTakip.sln
 4. **İlk Kullanım:**  
    Açılış ekranındaki **Kayıt Ol** sekmesinden yeni bir hesap oluşturarak tamamen size özel, temiz bir finans paneliyle hemen başlayabilirsiniz.
 
----
-
-## Geliştiren
-
-**Nuh ÇAYIR**
