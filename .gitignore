@@ -1,0 +1,21 @@
+## Visual Studio / .NET Ignore
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+*.log
+Thumbs.db
+.DS_Store
+
+## Yerel Gizli Ayarlar ve Çalışma Zamanı Dosyaları
+appsettings.Local.json
+ui_subscription_meta.json
+
+## Geçici Tasarım Görselleri (Kök Dizin)
+/*.jpeg
+/*.jpg
+/*.png
