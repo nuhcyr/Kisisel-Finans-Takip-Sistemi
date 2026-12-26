@@ -132,8 +132,12 @@ public static class GeminiChatService
         }
 
         var contents = new List<object>();
-        foreach (var msg in history.TakeLast(10))
+        foreach (var msg in history.Where(m => m.Role == "user" || m.Role == "model").TakeLast(10))
         {
+            // Gemini API contents dizisi "model" rolüyle başlayamaz
+            if (contents.Count == 0 && msg.Role != "user")
+                continue;
+
             contents.Add(new
             {
                 role = msg.Role == "user" ? "user" : "model",
@@ -157,7 +161,7 @@ public static class GeminiChatService
             generationConfig = new
             {
                 temperature = 0.6,
-                maxOutputTokens = 1024
+                maxOutputTokens = 800
             }
         };
 
@@ -177,23 +181,37 @@ public static class GeminiChatService
             };
             req.Headers.Add("x-goog-api-key", apiKey);
 
-            using var resp = await Http.SendAsync(req).ConfigureAwait(false);
-            var respText = await resp.Content.ReadAsStringAsync().ConfigureAwait(false);
-
-            if (resp.IsSuccessStatusCode)
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(18));
+            HttpResponseMessage resp;
+            try
             {
-                return ExtractReplyText(respText);
+                resp = await Http.SendAsync(req, cts.Token).ConfigureAwait(false);
             }
-
-            int code = (int)resp.StatusCode;
-            if (code == 404 || code == 429 || code == 503)
+            catch (TaskCanceledException)
             {
-                lastError = ParseGeminiError(respText, code);
+                lastError = $"Model zaman aşımına uğradı ({model}), diğer modele geçiliyor...";
                 continue;
             }
 
-            lastError = ParseGeminiError(respText, code);
-            break;
+            using (resp)
+            {
+                var respText = await resp.Content.ReadAsStringAsync().ConfigureAwait(false);
+
+                if (resp.IsSuccessStatusCode)
+                {
+                    return ExtractReplyText(respText);
+                }
+
+                int code = (int)resp.StatusCode;
+                if (code == 404 || code == 429 || code == 503)
+                {
+                    lastError = ParseGeminiError(respText, code);
+                    continue;
+                }
+
+                lastError = ParseGeminiError(respText, code);
+                break;
+            }
         }
 
         throw new InvalidOperationException(lastError ?? "Gemini API'den yanıt alınamadı.");
