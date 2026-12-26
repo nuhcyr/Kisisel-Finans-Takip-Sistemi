@@ -5,11 +5,8 @@
 **Çok kullanıcılı, yapay zeka destekli, modern masaüstü kişisel finans ve bütçe yönetimi uygulaması**
 
 ![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-![C#](https://img.shields.io/badge/C%23-12-239120?style=for-the-badge&logo=csharp&logoColor=white)
 ![DevExpress WinForms](https://img.shields.io/badge/DevExpress-WinForms_WXI-FF7200?style=for-the-badge)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![EF Core](https://img.shields.io/badge/EF_Core-8.0-512BD4?style=for-the-badge)
-![Gemini AI](https://img.shields.io/badge/Google-Gemini_AI-4285F4?style=for-the-badge&logo=google&logoColor=white)
 
 <br/>
 
