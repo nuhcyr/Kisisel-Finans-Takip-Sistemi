@@ -27,21 +27,33 @@
 
 ## Ekran Görüntüleri
 
-| Giriş Yap & Kayıt Ol | Genel Durum (Dashboard) |
-| :---: | :---: |
-| ![Giriş Ekranı](docs/screenshots/login.png) | ![Genel Durum](docs/screenshots/dashboard.png) |
+<details>
+<summary><b>Tüm Ekran Görüntülerini Görüntüle (7 Ekran)</b> — tıklayarak açın</summary>
 
-| İşlemler (Gelir / Gider / Virman) | Hesaplar ve Virman |
-| :---: | :---: |
-| ![İşlemler](docs/screenshots/transactions.png) | ![Hesaplar ve Virman](docs/screenshots/accounts.png) |
+<br/>
 
-| Abonelikler ve Düzenli Ödemeler | Bütçe ve Birikim Hedefleri |
-| :---: | :---: |
-| ![Abonelikler](docs/screenshots/subscriptions.png) | ![Bütçe ve Birikim](docs/screenshots/budgets.png) |
+### Giriş Yap & Kayıt Ol
+![Giriş Ekranı](docs/screenshots/login.png)
 
-| Analizler ve Raporlar (PDF / Excel) | Finans Asistanı (Gemini AI) |
-| :---: | :---: |
-| ![Analizler ve Raporlar](docs/screenshots/analytics.png) | ![Finans Asistanı](docs/screenshots/ai-assistant.png) |
+### İşlemler (Gelir / Gider / Virman)
+![İşlemler](docs/screenshots/transactions.png)
+
+### Hesaplar ve Virman
+![Hesaplar ve Virman](docs/screenshots/accounts.png)
+
+### Abonelikler ve Düzenli Ödemeler
+![Abonelikler](docs/screenshots/subscriptions.png)
+
+### Bütçe ve Birikim Hedefleri
+![Bütçe ve Birikim](docs/screenshots/budgets.png)
+
+### Analizler ve Raporlar (PDF / Excel)
+![Analizler ve Raporlar](docs/screenshots/analytics.png)
+
+### Finans Asistanı (Gemini AI)
+![Finans Asistanı](docs/screenshots/ai-assistant.png)
+
+</details>
 
 ---
 
